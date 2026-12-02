@@ -3,3 +3,6 @@ spring:
     url: jdbc:postgresql://localhost:5432/rupixo-db
 
 server.port: 9040
+
+vault:
+  master-key: wuiey98y398yh3dun3dh2yd7ncy23fy723yd3ny2343
