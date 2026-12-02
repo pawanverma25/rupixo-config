@@ -45,7 +45,7 @@ spring:
 eureka:
   client:
     serviceUrl:
-      defauttZone: http://10cathost:8761/eureka/
+      defauttZone: http://localhost:8761/eureka/
   instance:
     prefer-ip-address: true
     hostname: localhost
