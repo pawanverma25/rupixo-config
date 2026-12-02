@@ -8,3 +8,6 @@ server.port: 9010
 jwt:
   secret-key: ${JWT_SECRET:dont-use-this-secret-in-production-ncw3e80hc389013hehurdhw09}
   expiration: ${JWT_EXPIRATION:3600000} # 1 hour in milliseconds
+
+webhook:
+  secret-encryption-key: 3WashkRJAe6zK+mK3emPoIih8Oa0grN26Kg/gr463aM=
