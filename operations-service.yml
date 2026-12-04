@@ -1,5 +1,37 @@
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/rupixo-db
+  cloud:
+    openfeign:
+      client:
+        config:
+          merchant-service:
+            connectTimeout: 2000 # 2-sec window for initial handshake
+            readTimeout: 3000 # 3-sec window before read timeout
+          vault-service:
+            connectTimeout: 2000
+            readTimeout: 5000
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      merchant-service: # name of circuit breaker
+        sliding-window-size: 10 # number of request
+        failure-rate-threshold: 50 # 50% out of 10 request in the window
+        wait-duration-in-open-state: 10s # window before half open state from open state
+        permitted-number-of-calls-in-half-open-state: 3 # after 3 successful requests circuit is closed
+      vault-service:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+        permitted-number-of-calls-in-half-open-state: 3
+  retry:
+    instances:
+      merchant-service: # name for retry
+        max-attempts: 3 # max failure attempts
+        wait-duration: 500ms # interval between two attempts
+      vault-service:
+        max-attempts: 2
+        wait-duration: 500ms
 
 server.port: 9020
