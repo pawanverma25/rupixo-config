@@ -1,6 +1,6 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/rupixo-db
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${OPERATIONS_DB_NAME:operations_db}
   cloud:
     openfeign:
       client:

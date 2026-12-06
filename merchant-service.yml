@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/rupixo-db
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${MERCHANT_DB_NAME:merchant_db}
 
 server.port: 9010
 
 webhook:
-  secret-encryption-key: 3WashkRJAe6zK+mK3emPoIih8Oa0grN26Kg/gr463aM=
+  secret-encryption-key: ${WEBHOOK_SECRET_ENCRYPTION_KEY:3WashkRJAe6zK+mK3emPoIih8Oa0grN26Kg/gr463aM=}

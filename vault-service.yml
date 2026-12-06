@@ -1,11 +1,11 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/rupixo-db
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${VAULT_DB_NAME:vault_db}
 
 server.port: 9040
 
 vault:
-  master-key: wuiey98y398yh3dun3dh2yd7ncy23fy723yd3ny2343
+  master-key: ${VAULT_MASTER_KEY:wuiey98y398yh3dun3dh2yd7ncy23fy723yd3ny2343}
 
 resilience4j:
   thread-pool-bulkhead:

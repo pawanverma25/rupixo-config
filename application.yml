@@ -1,7 +1,7 @@
 spring:
   datasource:
-    username: ${DB_USER:}
-    password: ${DB_PASS:}
+    username: ${DB_USER:${POSTGRES_USER:}}
+    password: ${DB_PASS:${POSTGRES_PASSWORD:}}
   data:
     redis:
       host: ${REDIS_HOST:localhost}
@@ -45,10 +45,10 @@ spring:
 eureka:
   client:
     serviceUrl:
-      defauttZone: http://localhost:8761/eureka/
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
   instance:
     prefer-ip-address: true
-    hostname: localhost
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
 
 management:
   endpoints:
@@ -60,7 +60,7 @@ management:
       probability: 1.0
   zipkin:
     tracing:
-      endpoint: http://localhost:9411/api/v2/spans
+      endpoint: ${ZIPKIN_ENDPOINT:http://localhost:9411/api/v2/spans}
   metrics:
     tags:
       application: ${spring.application.name}
@@ -104,5 +104,5 @@ app:
         connect-timeout-ms: 5000
 
 jwt:
-  secret-key: ${JWT_SECRET:dont-use-this-secret-in-production-ncw3e80hc389013hehurdhw09}
+  secret-key: ${JWT_SECRET_KEY:${JWT_SECRET:dont-use-this-secret-in-production-ncw3e80hc389013hehurdhw09}}
   expiration: ${JWT_EXPIRATION:3600000} # 1 hour in milliseconds
