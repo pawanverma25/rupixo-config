@@ -42,6 +42,11 @@ spring:
         spring.json.use.type.headers: false
         spring.json.value.default.type: java.util.LinkedHashMap
 
+  task:
+    scheduling:
+      pool:
+        size: 4
+
   threads:
     virtual:
       enabled: true
@@ -69,10 +74,23 @@ management:
     tags:
       application: ${spring.application.name}
 
+feign:
+  httpclient:
+    hc5:
+      enabled: true
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+
 logging:
   level:
-    org.apache.kafka.client: WARN
+    org.apache.kafka.clients: WARN
     org.apache.kafka.common: WARN
+    zipkin2.reporter: DEBUG
+    org.springframework.boot.zipkin: DEBUG
+    io.micrometer.tracing: DEBUG
 
 
 springdoc:
