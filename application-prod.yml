@@ -1,0 +1,26 @@
+spring:
+  jpa:
+    show-sql: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+
+springdoc:
+  swagger-ui:
+    enabled: false
+  api-docs:
+    enabled: false
+
+app:
+  webhook:
+    require-https: true
+    allow-private-targets: false
+
+logging:
+  level:
+    root: INFO
+    org.apache.kafka.client: WARN
+    org.apache.kafka.common: WARN
