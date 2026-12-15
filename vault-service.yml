@@ -5,12 +5,12 @@ spring:
 server.port: 9040
 
 vault:
-  master-key: ${VAULT_MASTER_KEY:wuiey98y398yh3dun3dh2yd7ncy23fy723yd3ny2343}
+  master-key: ${VAULT_MASTER_KEY:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
 
 resilience4j:
   thread-pool-bulkhead:
     instances:
-      vault-card-processor:
+      vault-card-payment-processor:
         core-thread-pool-size: 5 # init thread count
         max-thread-pool-size: 10 # max thread count
         queue-capacity: 20 # no of requests in the queue

@@ -36,6 +36,11 @@ resilience4j:
 
 server.port: 9030
 
+app:
+  checkout:
+    token-secret: ${CHECKOUT_TOKEN_SECRET:rupixo-dev-checkout-signing-secret-change-me}
+    default-ttl-minutes: ${CHECKOUT_DEFAULT_TTL_MINUTES:60}
+
 payment:
   simulator:
     poll-interval-ms: 5000

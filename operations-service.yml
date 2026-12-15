@@ -8,6 +8,9 @@ spring:
           merchant-service:
             connectTimeout: 2000 # 2-sec window for initial handshake
             readTimeout: 3000 # 3-sec window before read timeout
+          payment-service:
+            connectTimeout: 2000
+            readTimeout: 5000
           vault-service:
             connectTimeout: 2000
             readTimeout: 5000
@@ -20,6 +23,11 @@ resilience4j:
         failure-rate-threshold: 50 # 50% out of 10 request in the window
         wait-duration-in-open-state: 10s # window before half open state from open state
         permitted-number-of-calls-in-half-open-state: 3 # after 3 successful requests circuit is closed
+      payment-service:
+        sliding-window-size: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
       vault-service:
         sliding-window-size: 10
         failure-rate-threshold: 50
@@ -30,8 +38,14 @@ resilience4j:
       merchant-service: # name for retry
         max-attempts: 3 # max failure attempts
         wait-duration: 500ms # interval between two attempts
+      payment-service:
+        max-attempts: 3
+        wait-duration: 500ms
       vault-service:
         max-attempts: 2
         wait-duration: 500ms
 
 server.port: 9020
+
+webhook:
+  secret-encryption-key: ${WEBHOOK_SECRET_ENCRYPTION_KEY:3WashkRJAe6zK+mK3emPoIih8Oa0grN26Kg/gr463aM=}
