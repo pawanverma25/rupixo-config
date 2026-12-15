@@ -14,6 +14,10 @@ app:
     jwt-routes:
       - "/v1/auth/**"
       - "/v1/merchants/**"
+      - "/v1/orders/**"
+      - "/v1/payments/**"
+      - "/v1/payment/**"
+      - "/v1/vault/**"
       - "/v1/operations/**"
       - "/v1/admin/**"
       - "/webhooks/**"
